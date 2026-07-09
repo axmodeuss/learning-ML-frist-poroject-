@@ -11,10 +11,16 @@ response = requests.get(url)
 
 
 soup = BeautifulSoup(response.text, "html.parser")
-
+counry_info = []
 # all_countries_names = [country.text.strip() for country in soup.find_all("h3", class_="country-name")]
 countries = soup.find_all("div", class_="col-md-4 country")
 for i in countries:
+    
+    name = None
+    capital = None
+    population = None
+    area = None
+    
     name_tag = i.find("h3",class_="country-name")
     if name_tag:
         name =name_tag.text.strip()
@@ -23,8 +29,10 @@ for i in countries:
         capital=capital_tag.text.strip()
     population_tag = i.find("span", class_="country-population")
     if population_tag:
-        population = population_tag.text.strip()
+        population = int(population_tag.text.strip())
     area_tag = i.find("span", class_="country-area")
     if area_tag:    
-        area = area_tag.text.strip()
-    
+        area = float(area_tag.text.strip())
+    if name and capital and population and area is not None:
+        counry_info.append([name,capital,population,area])
+        
